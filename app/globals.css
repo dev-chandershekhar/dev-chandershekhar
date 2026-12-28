@@ -1,0 +1,54 @@
+:root { --paper:#eef2f6; --sheet:#fff; --ink:#1b2a52; --pen:#2450d6; --marigold:#f2b01e; --leaf:#2e6b57; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 'Bricolage Grotesque Variable', sans-serif; }
+a { color: var(--pen); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.top a { color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 1.5rem; }
+.name, .hand { font-family: 'Caveat', cursive; font-weight: 600; }
+.name { font-size: 1.75rem; line-height: 1; }
+section { padding: 4.5rem 0; }
+h1 { text-wrap: balance; font-size: clamp(2.3rem, 5.5vw, 4rem); line-height: 1.06; letter-spacing: -.025em; font-weight: 750; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 1.5rem; }
+p { max-width: 62ch; margin-bottom: 1rem; }
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; padding-top: 2rem; }
+.scribble { width: min(100%, 24rem); margin: .25rem 0 1rem; fill: none; stroke: var(--marigold); stroke-width: 5; stroke-linecap: round; }
+.scribble path { stroke-dasharray: 1; animation: draw 1.4s .2s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.lead { font-size: 1.2rem; }
+.button, button { display: inline-block; font: inherit; background: var(--ink); color: #fff; border: 0; border-radius: 2rem; padding: .65rem 1.4rem; margin-right: 1rem; text-decoration: none; cursor: pointer; }
+.calc { background: var(--sheet); border: 2px solid var(--ink); border-radius: 6px 18px 8px 22px; box-shadow: 8px 8px 0 var(--marigold); padding: 1.5rem; transform: rotate(1deg); }
+.calc h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+.calc input { width: 100%; accent-color: var(--pen); margin: .5rem 0 1rem; }
+.bar { display: grid; grid-template-columns: 1fr auto; margin-bottom: .75rem; }
+.bar i { display: block; height: .7rem; background: var(--pen); border-radius: 1rem; grid-column: 1 / -1; transition: width .25s; }
+.bar:nth-of-type(2) i { background: var(--leaf); }
+.verdict { font-weight: 700; font-size: 1.25rem; margin: .5rem 0; }
+.projects { list-style: none; padding: 0; }
+.projects li { display: grid; grid-template-columns: 16rem 1fr 9rem; gap: 1.5rem; padding: 1.5rem 0; border-top: 2px dashed #b8c3d6; }
+.projects h3 { font-size: 1.4rem; line-height: 1.25; }
+.projects p { margin-bottom: .25rem; }
+.tech { color: #52607f; font-size: .95rem; }
+.hand { font-size: 1.7rem; line-height: 1.1; color: var(--leaf); transform: rotate(-5deg); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+dl div { margin-bottom: 1rem; }
+dt { font-weight: 700; }
+.contact { background: var(--ink); color: #fff; border-radius: 28px 10px 28px 10px; padding: 3rem clamp(1.25rem, 5vw, 3.5rem); margin-bottom: 2rem; }
+.contact a { color: #fff; margin-right: 1.5rem; }
+.contact button { background: var(--marigold); color: var(--ink); margin-bottom: 1.5rem; }
+.address { font-size: clamp(1.15rem, 3.5vw, 2rem); overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .hero, .split, .projects li { grid-template-columns: 1fr; }
+  .projects li { gap: .5rem; }
+  .calc { transform: none; }
+  section { padding: 3rem 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+.photo { display: block; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 5px 5px 0 var(--marigold); transform: rotate(-3deg); margin-bottom: 1.5rem; }
+.offers { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin: 1.5rem 0 2rem; }
+.offers li { border-left: 4px solid var(--marigold); padding-left: 1rem; }
+.offers strong { display: block; font-size: 1.2rem; }
+@media (max-width: 800px) { .offers { grid-template-columns: 1fr; } .top nav { flex-wrap: wrap; gap: 1rem; } }
